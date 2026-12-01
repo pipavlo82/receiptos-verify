@@ -4,7 +4,7 @@ A local verification product that answers **what supplied evidence is allowed to
 
 **The public experimental prerelease is [v0.2.0](https://github.com/pipavlo82/receiptos-verify/releases/tag/v0.2.0)**, tagged at `396143120f787d2f5534e92c0cf896c029a05775`. The [release CI run](https://github.com/pipavlo82/receiptos-verify/actions/runs/38186938612) exercised the audited candidate. Its Git tree matches the tagged tree, `4cbfcdcf323e18978268cab4c6870ae693a281b9`. The private npm package uses the development version `0.2.0-dev.0`. Subsequent changes on `main` have their own commit identities.
 
-Pull requests targeting main run the [product gate](.github/workflows/product-gate.yml) at the exact proposed head. Each runner uploads its tool versions, TAP, gate output and checksums. A hosted website identifies its own build separately from this verifier release.
+Pull requests targeting main run the [product gate](.github/workflows/product-gate.yml) at the exact proposed head. Each runner uploads its tool versions, TAP, gate output and checksums. The [hosted website replay](docs/hosted-preview.md) records separate pins for the website bundle and its public checker.
 
 ReceiptOS Verify does not answer only whether a receipt is intact. It evaluates what supplied evidence actually establishes for a caller-selected claim, within explicit bounded profiles. The v2 contract keeps claim, subject, artifact, authority, scope, policy/version, time, assumptions and dependencies separate. See [generic boundary](docs/generic-claim-boundary.md), [v0.2 architecture](docs/v0.2-architecture.md) and [v0.2 review report](V0_2_REVIEW_REPORT.md).
 

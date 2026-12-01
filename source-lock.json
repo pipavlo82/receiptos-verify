@@ -60,8 +60,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7906,
-      "sha256": "7065c95aee42ec499b0f2b9f21508fab216c1cfe28ed5b49dbc6494031c11142"
+      "bytes": 7946,
+      "sha256": "6199a9b93548bf53a7386c30bc4202ae4a73b179de0b7777f8dd34b8de3b4305"
     },
     {
       "path": "RELEASE_AUDIT_v0.1.md",
@@ -127,6 +127,11 @@
       "path": "docs/guarantee-preservation.md",
       "bytes": 6802,
       "sha256": "8a82822d519dcc2f6cdc1a1530334658fc55cbab557d5a16f1dd1ca2f96b4072"
+    },
+    {
+      "path": "docs/hosted-preview.md",
+      "bytes": 1513,
+      "sha256": "7a10163a187a9f943b3420e6373fffab94dcf03e5b9ce3326bf0d611c03401dc"
     },
     {
       "path": "docs/interpoll-adapter.md",
