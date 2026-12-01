@@ -4,9 +4,7 @@ on:
   push:
     branches: [main, research/agent-action-browser-verify-v0]
   pull_request:
-    paths:
-      - research/agent-action-browser-verify-v0/**
-      - .github/workflows/agent-action-research.yml
+    branches: [main]
 
 permissions:
   contents: read
