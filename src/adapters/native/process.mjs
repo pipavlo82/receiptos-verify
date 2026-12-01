@@ -1,10 +1,13 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSourceManifest } from './pins.mjs';
 
 const root = new URL('../../../', import.meta.url);
+const bunDirectory = join(homedir(), '.bun', 'bin');
 const limit = 4 * 1024 * 1024;
 const pins = {
   crystal: '45b46bf7df3a60b32583291f577a36bf19d22f00',
@@ -16,7 +19,7 @@ const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 export async function runNative(name, input) {
   const executable = name === 'crystal'
-    ? (process.platform === 'win32' ? 'C:/Users/msi/.bun/bin/bun.exe' : 'bun') : 'python';
+    ? (process.platform === 'win32' ? join(bunDirectory, 'bun.exe') : 'bun') : 'python';
   const scripts = { crystal: './crystal-bridge.ts', rvr: './rvr-bridge.py', qev: './qev-bridge.py', qev_moth: './qev-moth-bridge.py' };
   const script = fileURLToPath(new URL(scripts[name] ?? './rvr-bridge.py', import.meta.url));
   const argv = name === 'crystal' ? [script] : ['-I', '-B', '-X', 'utf8', script];
@@ -51,7 +54,7 @@ export async function runNative(name, input) {
       stdio: ['pipe', 'pipe', 'pipe'],
       env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', PYTHONNOUSERSITE: '1',
         ...(name === 'qev_moth' ? { TMPDIR: temporary, TMP: temporary, TEMP: temporary,
-          PATH: `${process.platform === 'win32' ? 'C:/Users/msi/.bun/bin;' : ''}${process.env.PATH ?? ''}` } : {}) },
+          PATH: `${process.platform === 'win32' ? bunDirectory + ';' : ''}${process.env.PATH ?? ''}` } : {}) },
     });
     const out = []; const err = []; let size = 0; let barrier = null;
     const collect = (target, data) => {
