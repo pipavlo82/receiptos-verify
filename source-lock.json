@@ -14,6 +14,11 @@
       "sha256": "5450bfc1123942e0180b1cf448c968229d112e8f552d6db80d81cc593ae1eaf9"
     },
     {
+      "path": ".github/workflows/product-gate.yml",
+      "bytes": 1968,
+      "sha256": "34a6edc2775b9140b359758ff312f24ca716201296a84227210a400288348a9c"
+    },
+    {
       "path": ".gitignore",
       "bytes": 154,
       "sha256": "661edbf05ca87b87c3820d4c9790ddcab8797e23bf758a35e5cad755b6341012"
@@ -55,8 +60,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7282,
-      "sha256": "07464ca1909083315fecb6eecebd712b20e5151fc814f16d9233764ed60ce04b"
+      "bytes": 7906,
+      "sha256": "7065c95aee42ec499b0f2b9f21508fab216c1cfe28ed5b49dbc6494031c11142"
     },
     {
       "path": "RELEASE_AUDIT_v0.1.md",
@@ -755,8 +760,8 @@
     },
     {
       "path": "src/adapters/native/process.mjs",
-      "bytes": 4373,
-      "sha256": "0cc7e4fa6a4b7b014ce4b9fc111d7a4dd42813358e60d560f3d231756b0d213c"
+      "bytes": 4487,
+      "sha256": "9d1820a087478b9c83c2dbdad8f4e37ad6fbf7930b1501be580054d8ce82022d"
     },
     {
       "path": "src/adapters/native/qev-bridge.py",
@@ -1242,6 +1247,11 @@
       "path": "tools/preserve-npm-licenses.mjs",
       "bytes": 1422,
       "sha256": "b82e65c8d081766f5af1c18d8c0910401aba95371b928641d5f4e2f2df3ace4e"
+    },
+    {
+      "path": "tools/product-gate.py",
+      "bytes": 3654,
+      "sha256": "0b8f5b19b6b2f9adc1ada30913079784b87adce063f21d25dc739a5e846862e6"
     },
     {
       "path": "tools/reproduce.mjs",

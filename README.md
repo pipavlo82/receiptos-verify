@@ -2,7 +2,9 @@
 
 A local verification product that answers **what supplied evidence is allowed to establish for a caller-selected claim**. It preserves native adapter results and adds a separate, versioned product projection.
 
-**Local v0.2 review build, based on public v0.1.0.** Existing upstream repositories remain read-only. No private Vértice implementation is included. V0.2 is unpushed and has no release tag.
+**The public experimental prerelease is [v0.2.0](https://github.com/pipavlo82/receiptos-verify/releases/tag/v0.2.0)**, tagged at `396143120f787d2f5534e92c0cf896c029a05775`. The [release CI run](https://github.com/pipavlo82/receiptos-verify/actions/runs/38186938612) exercised the audited candidate. Its Git tree matches the tagged tree, `4cbfcdcf323e18978268cab4c6870ae693a281b9`. The private npm package uses the development version `0.2.0-dev.0`. Subsequent changes on `main` have their own commit identities.
+
+Pull requests targeting main run the [product gate](.github/workflows/product-gate.yml) at the exact proposed head. Each runner uploads its tool versions, TAP, gate output and checksums. A hosted website identifies its own build separately from this verifier release.
 
 ReceiptOS Verify does not answer only whether a receipt is intact. It evaluates what supplied evidence actually establishes for a caller-selected claim, within explicit bounded profiles. The v2 contract keeps claim, subject, artifact, authority, scope, policy/version, time, assumptions and dependencies separate. See [generic boundary](docs/generic-claim-boundary.md), [v0.2 architecture](docs/v0.2-architecture.md) and [v0.2 review report](V0_2_REVIEW_REPORT.md).
 
@@ -12,7 +14,7 @@ The [release-candidate audit](RELEASE_AUDIT_v0.1.md) separates the original save
 
 ## Run
 
-Requires Node ≥22.15, Python ≥3.12 and Bun. The current Windows native runner finds Bun at `C:/Users/msi/.bun/bin/bun.exe`; other systems use `bun` on PATH. Native scripts and dependencies are fixed; evidence cannot choose executable paths or commands.
+Requires Node ≥22.15, Python ≥3.12 and Bun. The Windows native runner finds Bun at `.bun/bin/bun.exe` under the current user's home directory; other systems use `bun` on PATH. Native scripts and dependencies are fixed; evidence cannot choose executable paths or commands.
 
 ```sh
 npm ci --ignore-scripts
@@ -53,10 +55,10 @@ Authenticated evidence for A does not establish the caller-selected claim for B.
 
 ## Implemented surfaces
 
-V0.2 adds versioned executable integrations: the neutral public Semantic ABI linker/validator, the actual main recompute-kit scan checker and conformance runner, Interpoll's native signed-action verification with exact supplied retry traces, and PRF's main award/settlement relation with a separately experimental downstream preservation rule. Native verdicts, replay and product compatibility remain distinct. These are bounded integrations, not whole-upstream conformance or external execution authentication. The adapter retains its pinned historical-main semantics. Independent release audit found PR57 merged at 2026-10-11T22:35:33Z; current recompute-kit main is `3c3923956200d01ab74c2dcbb49b268739943bda`. That newly merged reporter capability is not imported by this adapter. PRF PR14 remains open and separately experimental.
+V0.2 adds versioned executable integrations: the neutral public Semantic ABI linker/validator, the actual main recompute-kit scan checker and conformance runner, Interpoll's native signed-action verification with exact supplied retry traces, and PRF's main award/settlement relation with a separately experimental downstream preservation rule. Native verdicts, replay and product compatibility remain distinct. These are bounded integrations, not whole-upstream conformance or external execution authentication. The adapter retains its pinned historical-main semantics. Independent release audit found PR57 merged at 2026-10-11T22:35:33Z; the inspected recompute-kit main was `3c3923956200d01ab74c2dcbb49b268739943bda`. That newly merged reporter capability is not imported by this adapter. The audit inspected the experimental PRF PR14 head.
 
 - Real pinned native Crystal root verification and RVR digest/replay; separate product Ed25519 signature and Git object closure.
-- The v1 compatibility path retains neutral Semantic ABI compatibility, PRF guarantee/dependency preservation and Chronicle historical/current continuity as public-spec reimplementations with explicit product extensions. The v2 native upgrades above remain separately versioned; PRF14 remains experimental and pinned to its open head.
+- The v1 compatibility path retains neutral Semantic ABI compatibility, PRF guarantee/dependency preservation and Chronicle historical/current continuity as public-spec reimplementations with explicit product extensions. The v2 native upgrades above remain separately versioned; PRF14 remains experimental and pinned to the reviewed PR head.
 - Recompute-kit execution/report/grade discipline; Interpoll Schnorr signed action and exact retries.
 - Native QEV finite postprocessing and optional counts/RVR/ReceiptOS capabilities, with provider authenticity unestablished.
 - Original portable product capsules/Merkle proofs, human-readable reports, local inspection UI, full provenance.
