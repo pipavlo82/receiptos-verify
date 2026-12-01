@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/agent-action-research.yml",
-      "bytes": 2807,
-      "sha256": "5450bfc1123942e0180b1cf448c968229d112e8f552d6db80d81cc593ae1eaf9"
+      "bytes": 2714,
+      "sha256": "498818d4f8c39dc90a0732daab99e5d10aa6543ac55246a247479b1c230bbfed"
     },
     {
       "path": ".github/workflows/product-gate.yml",
@@ -229,6 +229,16 @@
       "sha256": "6aa2e0af5f8eec437b88eb3ff3cae6146f6020143542897075b8a29581530370"
     },
     {
+      "path": "provenance/product-gate-baseline/README.md.txt",
+      "bytes": 7282,
+      "sha256": "07464ca1909083315fecb6eecebd712b20e5151fc814f16d9233764ed60ce04b"
+    },
+    {
+      "path": "provenance/product-gate-baseline/src/adapters/native/process.mjs.txt",
+      "bytes": 4373,
+      "sha256": "0cc7e4fa6a4b7b014ce4b9fc111d7a4dd42813358e60d560f3d231756b0d213c"
+    },
+    {
       "path": "provenance/qev-moth-sources.json",
       "bytes": 26459,
       "sha256": "d04ecebef52cc2bf31501f7863090ba5c970a324e5c1137f08a31a36faff58bb"
@@ -336,7 +346,7 @@
     {
       "path": "research/agent-action-browser-verify-v0/SHA256SUMS",
       "bytes": 7640,
-      "sha256": "f603328160e29cd4227a51eb414e07ad9aaee5126eb8684269205c6575297483"
+      "sha256": "8e088eee2d3e20440ab9354a90561279efda9ae5a3fdbf094614b4439a7d91a9"
     },
     {
       "path": "research/agent-action-browser-verify-v0/browser/app.mjs",
@@ -581,7 +591,7 @@
     {
       "path": "research/agent-action-browser-verify-v0/source-lock.json",
       "bytes": 13065,
-      "sha256": "8bcbdf10b1b5fdba83b92380cd57efd23e7e92bed8a5904d06a908fcca6b6015"
+      "sha256": "f4ab672119feea85ba67bee7f4ac62bdd0c472276a270acb59b0d805c0c3208f"
     },
     {
       "path": "research/agent-action-browser-verify-v0/source-pins.json",
@@ -600,8 +610,8 @@
     },
     {
       "path": "research/agent-action-browser-verify-v0/tests/source-inventory.test.mjs",
-      "bytes": 13360,
-      "sha256": "5f7ec1d7ec3c277754adbb1539eca834be399c4ca7a9d54e8c1313f381c33504"
+      "bytes": 14405,
+      "sha256": "4685ff7536a0395ca7f4fea5711bcf9a38008b14d9e6b096f6d41ddd1e6e6721"
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/browser-test.mjs",
@@ -635,8 +645,8 @@
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/check-preservation.py",
-      "bytes": 5078,
-      "sha256": "093281eb93ea3c2ab59b0ab3d7beabfa4ec9a3e3b0dc5cdb9dd8ad2b56d75926"
+      "bytes": 6099,
+      "sha256": "b90354c0b36335b5e4d6fb152dd49c3726fa7412da09673fb393acacda99acce"
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/check-research.py",
