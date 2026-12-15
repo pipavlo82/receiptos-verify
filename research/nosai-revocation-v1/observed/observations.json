@@ -1,0 +1,406 @@
+{
+  "cases": {
+    "A": {
+      "coverage": "complete",
+      "expected": {
+        "admission": "valid_before_revocation",
+        "in_flight": "no",
+        "notice_received": "not_applicable",
+        "revocation_issued": "established"
+      },
+      "numbering": "consecutive",
+      "reader": {
+        "revocation": "revoked",
+        "scope": "excerpt"
+      },
+      "span": [
+        1,
+        4
+      ],
+      "ticks": {
+        "admission": 10,
+        "completion": 20,
+        "grant": 0,
+        "revocation": 30
+      }
+    },
+    "B": {
+      "coverage": "complete",
+      "expected": {
+        "admission": "unclassified",
+        "in_flight": "no",
+        "notice_received": "unestablished",
+        "revocation_issued": "established"
+      },
+      "numbering": "consecutive",
+      "reader": {
+        "revocation": "revoked",
+        "scope": "excerpt"
+      },
+      "span": [
+        1,
+        2
+      ],
+      "ticks": {
+        "admission": 40,
+        "revocation": 30
+      }
+    },
+    "D": {
+      "coverage": "complete",
+      "expected": {
+        "admission": "valid_before_revocation",
+        "in_flight": "yes",
+        "notice_received": "not_applicable",
+        "revocation_issued": "established"
+      },
+      "numbering": "consecutive",
+      "reader": {
+        "revocation": "revoked",
+        "scope": "excerpt"
+      },
+      "span": [
+        1,
+        3
+      ],
+      "ticks": {
+        "admission": 10,
+        "completion": 40,
+        "revocation": 30
+      }
+    },
+    "E1": {
+      "coverage": "incomplete",
+      "expected": {
+        "revocation_status": "unknown"
+      },
+      "numbering": "sparse",
+      "reader": {
+        "revocation": "invalid_input_or_history",
+        "scope": "excerpt"
+      },
+      "retained_sha256": "308446d759209f2336350cfe3fc289e047d66e15233f8ab717f623ec31ac9ea2",
+      "span": [
+        1,
+        3
+      ]
+    },
+    "E2-consecutive": {
+      "coverage": "incomplete",
+      "expected": {
+        "revocation_status": "unknown"
+      },
+      "numbering": "consecutive",
+      "reader": {
+        "revocation": "none_observed",
+        "scope": "excerpt"
+      },
+      "retained_sha256": null,
+      "span": [
+        1,
+        3
+      ]
+    },
+    "E2-sparse": {
+      "coverage": "unknown",
+      "expected": {
+        "revocation_status": "unknown"
+      },
+      "numbering": "sparse",
+      "reader": {
+        "revocation": "none_observed",
+        "scope": "excerpt"
+      },
+      "retained_sha256": null,
+      "span": [
+        1,
+        3
+      ]
+    },
+    "E3-manifest-retained": {
+      "coverage": "conflict",
+      "expected": {
+        "revocation_status": "unknown"
+      },
+      "numbering": "sparse",
+      "reader": {
+        "revocation": "none_observed",
+        "scope": "supplied excerpt"
+      },
+      "retained_sha256": "36d8b0942c68227e9a2e33a0d237d6c1ff752a21a840b0695dcdd3a4528f7090",
+      "span": [
+        1,
+        3
+      ]
+    },
+    "E3-notice3-only": {
+      "coverage": "undetectable",
+      "expected": {
+        "revocation_status": "unknown"
+      },
+      "numbering": "sparse",
+      "reader": {
+        "revocation": "none_observed",
+        "scope": "supplied excerpt"
+      },
+      "retained_sha256": "cf99a8d27ed5187449ab28568092e03b88bcf8aff7746d574af44dc89b66d392",
+      "span": [
+        3,
+        3
+      ]
+    }
+  },
+  "controls": [
+    "omit",
+    "reorder",
+    "other completion",
+    "role swap"
+  ],
+  "exit_codes": {
+    "D-native": 0,
+    "E1-node": 1,
+    "E1-python": 1,
+    "E2-consecutive-node": 0,
+    "E2-consecutive-python": 0,
+    "E2-sparse-node": 0,
+    "E2-sparse-python": 0,
+    "E3-control-node": 0,
+    "E3-control-python": 0,
+    "E3-manifest-retained-node": 0,
+    "E3-manifest-retained-python": 0,
+    "E3-notice3-only-node": 0,
+    "E3-notice3-only-python": 0,
+    "control-node": 0,
+    "control-python": 0,
+    "warehouse-14": 0,
+    "warehouse-15": 0
+  },
+  "inputs": {
+    "E1": {
+      "exit": 1,
+      "files": {
+        "input.json": "308446d759209f2336350cfe3fc289e047d66e15233f8ab717f623ec31ac9ea2",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "5f236107cd5e4e47091be5904d10d94f8ed775acb15956bdac32caf10a7d4c41",
+        "originals/status-8.jws": "4d76248a4bd0f5f5838835809b41b0d87aae6154b134d5390c076244b9f66b18",
+        "receiver/selection.json": "8519115ae5f91d96393880528cf05f925dc8649021da850ec71315dca4471f28"
+      },
+      "input_set": "9c1d8f2e192aa0e1a7abd0718c6ebe0e3344d2a8d351452e20d329e0b2dbfc98",
+      "missing": [
+        "dcb7ac0787fdda3cd519eb68b1992b13ea0aec07d2227a35a71adf199f04b678"
+      ],
+      "native": "invalid_input_or_history",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "E2-consecutive": {
+      "exit": 0,
+      "files": {
+        "input.json": "b4e6417c8e7a664a82701d7576c3d0161c12ca52903a7343ce9194a84821f18c",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "5f236107cd5e4e47091be5904d10d94f8ed775acb15956bdac32caf10a7d4c41",
+        "originals/status-8.jws": "4d76248a4bd0f5f5838835809b41b0d87aae6154b134d5390c076244b9f66b18",
+        "receiver/selection.json": "8519115ae5f91d96393880528cf05f925dc8649021da850ec71315dca4471f28"
+      },
+      "input_set": "4a48e0a627982dd684a28524d5488e2cf2f844294791bd25622b5d24f94d6caf",
+      "missing": [],
+      "native": "none_observed",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "E2-sparse": {
+      "exit": 0,
+      "files": {
+        "input.json": "b4e6417c8e7a664a82701d7576c3d0161c12ca52903a7343ce9194a84821f18c",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "5f236107cd5e4e47091be5904d10d94f8ed775acb15956bdac32caf10a7d4c41",
+        "originals/status-8.jws": "4d76248a4bd0f5f5838835809b41b0d87aae6154b134d5390c076244b9f66b18",
+        "receiver/selection.json": "8519115ae5f91d96393880528cf05f925dc8649021da850ec71315dca4471f28"
+      },
+      "input_set": "4a48e0a627982dd684a28524d5488e2cf2f844294791bd25622b5d24f94d6caf",
+      "missing": [],
+      "native": "none_observed",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "E3-control": {
+      "exit": 0,
+      "files": {
+        "input.json": "36d8b0942c68227e9a2e33a0d237d6c1ff752a21a840b0695dcdd3a4528f7090",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "84ba7193e1d8a273700f3378aa09a42b8a46ace5368d5b58094db47a95da67c5",
+        "originals/status-5.jws": "c8c1a51f04c4035366612b557a00e8621eb1ed3dd361f23072a987bc8e2dacb5",
+        "originals/status-8.jws": "cf99a8d27ed5187449ab28568092e03b88bcf8aff7746d574af44dc89b66d392",
+        "receiver/selection.json": "3f1e022e10372a6fdb2422c9e5e7d40c8907c51abd7b73b72a8250d68d5f5240"
+      },
+      "input_set": "a627c24b40830f373b441067a7aa9d359a107057d648f7305be402892438ba3e",
+      "missing": [],
+      "native": "key_revoked",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          2,
+          "revoked"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "E3-manifest-retained": {
+      "exit": 0,
+      "files": {
+        "input.json": "a5d4c7496354ec1de76bd12e9e4738161fad982ba7591813cc389ec32b794363",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "84ba7193e1d8a273700f3378aa09a42b8a46ace5368d5b58094db47a95da67c5",
+        "originals/status-5.jws": "71bd4fab659b2af7d49babff1aaa59214581ed5d14ca723a15d44b024c4d9973",
+        "originals/status-8.jws": "cf99a8d27ed5187449ab28568092e03b88bcf8aff7746d574af44dc89b66d392",
+        "receiver/selection.json": "3f1e022e10372a6fdb2422c9e5e7d40c8907c51abd7b73b72a8250d68d5f5240"
+      },
+      "input_set": "0abac53f0f8526d0a3b044343f8244fc6687b13155f20edc7417b4ae46fadaa6",
+      "missing": [],
+      "native": "none_observed",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          2,
+          "active"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "E3-notice3-only": {
+      "exit": 0,
+      "files": {
+        "input.json": "a5d4c7496354ec1de76bd12e9e4738161fad982ba7591813cc389ec32b794363",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "84ba7193e1d8a273700f3378aa09a42b8a46ace5368d5b58094db47a95da67c5",
+        "originals/status-5.jws": "71bd4fab659b2af7d49babff1aaa59214581ed5d14ca723a15d44b024c4d9973",
+        "originals/status-8.jws": "cf99a8d27ed5187449ab28568092e03b88bcf8aff7746d574af44dc89b66d392",
+        "receiver/selection.json": "3f1e022e10372a6fdb2422c9e5e7d40c8907c51abd7b73b72a8250d68d5f5240"
+      },
+      "input_set": "0abac53f0f8526d0a3b044343f8244fc6687b13155f20edc7417b4ae46fadaa6",
+      "missing": [],
+      "native": "none_observed",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          2,
+          "active"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    },
+    "control": {
+      "exit": 0,
+      "files": {
+        "input.json": "308446d759209f2336350cfe3fc289e047d66e15233f8ab717f623ec31ac9ea2",
+        "lookups/different.jwk.json": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292",
+        "lookups/encryption.jwk.json": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010",
+        "lookups/runtime.spki.pem": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31",
+        "lookups/same.jwk.json": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3",
+        "lookups/thumbprint.json": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99",
+        "originals/status-3.jws": "5f236107cd5e4e47091be5904d10d94f8ed775acb15956bdac32caf10a7d4c41",
+        "originals/status-5.jws": "dcb7ac0787fdda3cd519eb68b1992b13ea0aec07d2227a35a71adf199f04b678",
+        "originals/status-8.jws": "4d76248a4bd0f5f5838835809b41b0d87aae6154b134d5390c076244b9f66b18",
+        "receiver/selection.json": "8519115ae5f91d96393880528cf05f925dc8649021da850ec71315dca4471f28"
+      },
+      "input_set": "1e1edcf9602e3bd67a6534247523f352951540d6e6e954db741e23ee0f1bdbb9",
+      "missing": [],
+      "native": "key_revoked",
+      "states": [
+        [
+          1,
+          "active"
+        ],
+        [
+          2,
+          "revoked"
+        ],
+        [
+          3,
+          "active"
+        ]
+      ]
+    }
+  },
+  "native": {
+    "native_D": [
+      7,
+      9,
+      10
+    ],
+    "receiver": {
+      "basis": "export_missing",
+      "status": "unproven"
+    },
+    "warehouse": {
+      "14": "unproven",
+      "15": "established"
+    }
+  }
+}

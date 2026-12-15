@@ -1,0 +1,9 @@
+A revoked complete valid_before_revocation
+B revoked complete unclassified
+D revoked complete valid_before_revocation
+E1 invalid_input_or_history incomplete unknown
+E2-consecutive none_observed incomplete unknown
+E2-sparse none_observed unknown unknown
+E3-notice3-only none_observed undetectable unknown
+E3-manifest-retained none_observed conflict unknown
+PASS 8 cases, 7 pairs of VATE runs, 4 trace controls

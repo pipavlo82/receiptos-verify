@@ -1,0 +1,7 @@
+{
+  "cryptography": "41.0.7",
+  "node": "v24.11.0",
+  "node_openssl": "3.5.4",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "python": "3.12.3"
+}

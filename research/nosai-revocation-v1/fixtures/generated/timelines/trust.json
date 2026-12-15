@@ -1,0 +1,28 @@
+{
+  "grant": {
+    "record": {
+      "kind": "grant",
+      "scope": {
+        "agent": "subject-1",
+        "epoch": 7,
+        "permission": "create",
+        "point": "test-provider-1"
+      },
+      "tick": 0
+    },
+    "signature": "abc381a305c3f03233b6896fb47808093914c2bf855eb7135705d2dd4e1d55d85da823298939c386558a442732e63372b50eab0cdad78fa76ed065365c004f07",
+    "signer": "issuer"
+  },
+  "keys": {
+    "clock": "9e28c26310d55dce57a65946836658dde50ab9ed8aa330ad543d426b42ad4aa5",
+    "issuer": "1dd03fc6e7b5616298dda4efd91c6df4c12cd5ff2033ddaaaed8d12342f59021",
+    "point": "519ffb4c1839d98d909815fb9c9d40b1619b429d6b0f0badd6133359ebb35876"
+  },
+  "operation": "job-01",
+  "scope": {
+    "agent": "subject-1",
+    "epoch": 7,
+    "permission": "create",
+    "point": "test-provider-1"
+  }
+}

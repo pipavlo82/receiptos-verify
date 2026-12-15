@@ -1,0 +1,58 @@
+{
+  "A": {
+    "events": "fixtures/generated/timelines/A.json",
+    "expected": "source/val/nosai/expected/A.expected.json",
+    "trust": "fixtures/generated/timelines/trust.json"
+  },
+  "B": {
+    "events": "fixtures/generated/timelines/B.json",
+    "expected": "source/val/nosai/expected/B.expected.json",
+    "trust": "fixtures/generated/timelines/trust.json"
+  },
+  "D": {
+    "events": "fixtures/generated/timelines/D.json",
+    "expected": "source/val/nosai/expected/D.expected.json",
+    "trust": "fixtures/generated/timelines/trust.json"
+  },
+  "E1": {
+    "expected": "source/val/nosai/expected/E1.expected.json",
+    "input_set_sha256": "9c1d8f2e192aa0e1a7abd0718c6ebe0e3344d2a8d351452e20d329e0b2dbfc98",
+    "numbering_rule": "sparse",
+    "reader": "observed/inputs/E1/input.json",
+    "retained": [
+      "observed/reviewer/E1/manifest.json"
+    ]
+  },
+  "E2-consecutive": {
+    "expected": "source/val/nosai/expected/E2-consecutive.expected.json",
+    "input_set_sha256": "4a48e0a627982dd684a28524d5488e2cf2f844294791bd25622b5d24f94d6caf",
+    "numbering_rule": "consecutive",
+    "reader": "observed/inputs/E2-consecutive/input.json",
+    "retained": []
+  },
+  "E2-sparse": {
+    "expected": "source/val/nosai/expected/E2-sparse.expected.json",
+    "input_set_sha256": "4a48e0a627982dd684a28524d5488e2cf2f844294791bd25622b5d24f94d6caf",
+    "numbering_rule": "sparse",
+    "reader": "observed/inputs/E2-sparse/input.json",
+    "retained": []
+  },
+  "E3-manifest-retained": {
+    "expected": "source/val/nosai/expected/E3-manifest-retained.expected.json",
+    "input_set_sha256": "0abac53f0f8526d0a3b044343f8244fc6687b13155f20edc7417b4ae46fadaa6",
+    "numbering_rule": "sparse",
+    "reader": "observed/inputs/E3-manifest-retained/input.json",
+    "retained": [
+      "observed/reviewer/E3-manifest-retained/manifest.json"
+    ]
+  },
+  "E3-notice3-only": {
+    "expected": "source/val/nosai/expected/E3-notice3-only.expected.json",
+    "input_set_sha256": "0abac53f0f8526d0a3b044343f8244fc6687b13155f20edc7417b4ae46fadaa6",
+    "numbering_rule": "sparse",
+    "reader": "observed/inputs/E3-notice3-only/input.json",
+    "retained": [
+      "observed/reviewer/E3-notice3-only/notice3.jws"
+    ]
+  }
+}

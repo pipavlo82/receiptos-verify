@@ -1,0 +1,90 @@
+{
+  "events": [
+    {
+      "record": {
+        "kind": "grant",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 0
+      },
+      "signature": "abc381a305c3f03233b6896fb47808093914c2bf855eb7135705d2dd4e1d55d85da823298939c386558a442732e63372b50eab0cdad78fa76ed065365c004f07",
+      "signer": "issuer"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "admission",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 10
+      },
+      "signature": "af53b8f547186573ddaca5293e4b2a46e36fa94bdb4881eda6196f9ec036d392f368c8b2556500abde7d2f3214db5d6ab6cdb3d86088853df7cf6ef1ce003f06",
+      "signer": "point"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "completion",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 20
+      },
+      "signature": "d355a0768355955da850533018712fc8b8818faf8979910f36fa9b389e83522e258fb4be1529163a312127c17bf192b9339342f6d6441530717c62b671718b08",
+      "signer": "point"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "revocation",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 30
+      },
+      "signature": "0a11864f735c58af516a6d30610cc6a61728de5700af718abcf569b1a313851e7ab2f3b79ae1a315c75247cd5fa216ccdd1fe22b353029cdd1ff6a6a7ed63e03",
+      "signer": "issuer"
+    }
+  ],
+  "schedule": {
+    "record": {
+      "ordered": [
+        {
+          "seq": 1,
+          "sha256": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88"
+        },
+        {
+          "seq": 2,
+          "sha256": "e8065d12b192abddc808538afd988477c3deb725078902b1e76b9618e21aafcd"
+        },
+        {
+          "seq": 3,
+          "sha256": "de272451702070d75f49383124018508bf5580b5ea6560e61eabb317d096903a"
+        },
+        {
+          "seq": 4,
+          "sha256": "b09e68ca514f287f53953a85c9faafa28a3071d0377ec000c50d2d166e6fa3f0"
+        }
+      ]
+    },
+    "signature": "585314d1571afa9bb16b5e7802079a9d188db267d7024082709e6822c0f46752a2a62372f2aef5a3cb56a406623068ee6e5034a5591d30b92ed4a981b2d3e30c",
+    "signer": "clock"
+  }
+}

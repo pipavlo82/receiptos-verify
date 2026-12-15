@@ -1,0 +1,52 @@
+{
+  "events": [
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "revocation",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 30
+      },
+      "signature": "0a11864f735c58af516a6d30610cc6a61728de5700af718abcf569b1a313851e7ab2f3b79ae1a315c75247cd5fa216ccdd1fe22b353029cdd1ff6a6a7ed63e03",
+      "signer": "issuer"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "admission",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 40
+      },
+      "signature": "efa1c0217f5a8991c0ee85f26124f4e542f0a91813f91c18dc909806bfb0908a4b2b4005c9adb69c1ba5e6db960befb07a095a22f552726a436bf74bad649a04",
+      "signer": "point"
+    }
+  ],
+  "schedule": {
+    "record": {
+      "ordered": [
+        {
+          "seq": 1,
+          "sha256": "b09e68ca514f287f53953a85c9faafa28a3071d0377ec000c50d2d166e6fa3f0"
+        },
+        {
+          "seq": 2,
+          "sha256": "6cc6435b701d4915a126a5fd4a1b33da8b2869b062ff615cd5c3a34cf7bec3d9"
+        }
+      ]
+    },
+    "signature": "fb2314a2a0741eea175870b3eea5caec50718a2e44a6b811d8cb1fd46f728f5fbc7612fb3d03b71c328026b3a32988d558109e244dde9c92d9f4b09ba7bda70c",
+    "signer": "clock"
+  }
+}

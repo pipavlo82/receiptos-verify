@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "admission",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 10
+      },
+      "signature": "af53b8f547186573ddaca5293e4b2a46e36fa94bdb4881eda6196f9ec036d392f368c8b2556500abde7d2f3214db5d6ab6cdb3d86088853df7cf6ef1ce003f06",
+      "signer": "point"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "revocation",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 30
+      },
+      "signature": "0a11864f735c58af516a6d30610cc6a61728de5700af718abcf569b1a313851e7ab2f3b79ae1a315c75247cd5fa216ccdd1fe22b353029cdd1ff6a6a7ed63e03",
+      "signer": "issuer"
+    },
+    {
+      "record": {
+        "grant": "079cf42d5c2c85ac95333d510d736a8e0da996d44820ed8a492fadfbbbcc4c88",
+        "kind": "completion",
+        "operation": "job-01",
+        "scope": {
+          "agent": "subject-1",
+          "epoch": 7,
+          "permission": "create",
+          "point": "test-provider-1"
+        },
+        "tick": 40
+      },
+      "signature": "8fcf38bef5a016934aae917808c8f3361bc79638d2179a28990598da875f09c700bb81a827256dc9271be12d117fe02f4b6816257ef9d66199b0472347ca5202",
+      "signer": "point"
+    }
+  ],
+  "schedule": {
+    "record": {
+      "ordered": [
+        {
+          "seq": 1,
+          "sha256": "e8065d12b192abddc808538afd988477c3deb725078902b1e76b9618e21aafcd"
+        },
+        {
+          "seq": 2,
+          "sha256": "b09e68ca514f287f53953a85c9faafa28a3071d0377ec000c50d2d166e6fa3f0"
+        },
+        {
+          "seq": 3,
+          "sha256": "60cb90f81daf9b554cd905f175bf72cc9447b0dd104e1c051fbfde787fa1af90"
+        }
+      ]
+    },
+    "signature": "78f89a2d18383e6d83394663aa581a779ec720fb141af12f38fc3d4fef405f2f9f3632448a071c8fa5d7a61b20cac1bcf533ef580dd95b3fdd8212584b162a04",
+    "signer": "clock"
+  }
+}

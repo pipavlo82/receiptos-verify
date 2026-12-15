@@ -1,0 +1,201 @@
+{
+  "files": {
+    "val/LICENSE": {
+      "blob": "551b24ce43d927197a153003331284882b0cedba",
+      "sha256": "227011f0c238ae3a93c75f50dc2d58c2b17fdb58149c2629af10d7a6ef9a258f"
+    },
+    "val/nosai/expected/A.expected.json": {
+      "blob": "1010c099f328247a69dd60048b365d9881923e2e",
+      "sha256": "e2c7a3fa2f19f3723e469b0108d20e1db38609f0582119749e7ea29ca41a8301"
+    },
+    "val/nosai/expected/B.expected.json": {
+      "blob": "cd5f1eef1ba3fa2b9c64e2ee0382462d792e54b8",
+      "sha256": "364a3af8ba284383a320a9a371dcff3f49608d3394a56e72c5a92e76b2cd8862"
+    },
+    "val/nosai/expected/D.expected.json": {
+      "blob": "62f66ca991e45d809884d4a62f9ad5978add5b1e",
+      "sha256": "b343c8e0fbc52d8a3f8714866ded0fc405b0baf160fd5d8ecd3a0123a58c7ec4"
+    },
+    "val/nosai/expected/E1.expected.json": {
+      "blob": "4876ab815e55b1ad012e349bd5661726ea6064cc",
+      "sha256": "97e838f4e48520a4c1eaab2118428e8149a567e3515fb3ed9df822bba275d9bb"
+    },
+    "val/nosai/expected/E2-consecutive.expected.json": {
+      "blob": "d75c648450caff137b10796d3206cc7880f74ed9",
+      "sha256": "50ee385a2b9fa2a77aae45dcc4b98ce265997518324f51fbb2ac91230f59867d"
+    },
+    "val/nosai/expected/E2-sparse.expected.json": {
+      "blob": "a6a71ab9f6f0e1cddc6b17ca4d839ff0b6bbef4e",
+      "sha256": "af43a4f0171e210ca150f35492b0cf564e7857da3e14e4cd094148d5cc95a7f8"
+    },
+    "val/nosai/expected/E3-manifest-retained.expected.json": {
+      "blob": "efcde46c78845612990ef9cb1e28a3df6e071626",
+      "sha256": "5ef82695309a3fd8003501926b4cabcabfa4a979da81120582f48a6c9362c67d"
+    },
+    "val/nosai/expected/E3-notice3-only.expected.json": {
+      "blob": "4aa5008ab7ba5c382392b569348cb35c4d5601b1",
+      "sha256": "1187ab2c8759cf092656bafcabb4541190cc88fb5cd99eb22dfae7166ebec930"
+    },
+    "vate/LICENSE": {
+      "blob": "28c45b345ae547baaa6aee2f9b7faa40c300c4cf",
+      "sha256": "a7f02d0ab1cc53abde08c95ab75725d673aa5af2d3184cfa07907d34c1f7a318"
+    },
+    "vate/reference/post-admission-revocation-sample/LICENSE": {
+      "blob": "28c45b345ae547baaa6aee2f9b7faa40c300c4cf",
+      "sha256": "a7f02d0ab1cc53abde08c95ab75725d673aa5af2d3184cfa07907d34c1f7a318"
+    },
+    "vate/reference/post-admission-revocation-sample/fixtures/archive-audit/warehouse/notice.jws": {
+      "blob": "b45ca13ef2158b5ae76f661ba47577fbe916ced0",
+      "sha256": "a3e5956ae281debd32d4f633f3f13c85d7c59ba5255311be80595f23811807cf"
+    },
+    "vate/reference/post-admission-revocation-sample/fixtures/archive-audit/warehouse/packet.json": {
+      "blob": "1a4d529f41fae3943418dccb33a96d5bab32e2b3",
+      "sha256": "5cdf715adeb6d909e151c7c40481832effd16f0d28a4874a73e6a6d22c160c88"
+    },
+    "vate/reference/post-admission-revocation-sample/fixtures/archive-audit/warehouse/selection.json": {
+      "blob": "376391c16c9f3f4f90886142e97c459151141018",
+      "sha256": "9beef8da5f505589a4419e50b6ad37df9e2754419800914616c9bed65dccc7d3"
+    },
+    "vate/reference/post-admission-revocation-sample/fixtures/archive-audit/warehouse/trust.json": {
+      "blob": "da6d18580f15407e8592c87d7f8db3f54018458b",
+      "sha256": "9fee9df39b34ecc9a082d77c681e47f57b20c125200330a5d94616095c3942fa"
+    },
+    "vate/reference/post-admission-revocation-sample/reference/execution-evidence-demo/admission.py": {
+      "blob": "0512697500e5c72142c77a7af7619faf8e95348f",
+      "sha256": "40abe60a4ee7e269a579ce22f35186013510ac10c3640642d5cf21cb696117f8"
+    },
+    "vate/reference/post-admission-revocation-sample/reference/execution-evidence-demo/demo_contract.py": {
+      "blob": "bff029e21e80788c0e123848e37109ebcfea4e6b",
+      "sha256": "f23ab66b0731f14cd6c76dd8c6ea9daa50f66c79a9fd050cad93591bb6d703ae"
+    },
+    "vate/reference/post-admission-revocation-sample/reference/minimal-al2-demo/trust_envelope_demo.py": {
+      "blob": "f5c4833c1b11b08a3ade740269ef8305086b39ae",
+      "sha256": "b0c380b04fe4f357e136456055832009ac41723bca2f47bd8a1ad70f18bdda94"
+    },
+    "vate/reference/post-admission-revocation-sample/reference/vate-verifier-core/vate_verifier_core.py": {
+      "blob": "c846d8a7b5bf68dd4c9262e55e3302f1c7827cc9",
+      "sha256": "ead16bebda908187485cf095f71538b23102ec32ea94c6efca0d7e0a44849e84"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/archive_migration.py": {
+      "blob": "5e49510fdd73dffd5e2989add579112bf540b8b8",
+      "sha256": "646ae842bb9c563ee5b3807dcb541426c000ebba41686d606749781bc346ae6e"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/archive_time.py": {
+      "blob": "6a6f0cfa42678f4e1641ced48c03f2e583853cda",
+      "sha256": "d0f76fa5bc41a4422dc99e4f4aa11785acb4cd19d2da051d131c6d0fe363cd76"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/audit_notice.py": {
+      "blob": "efa7bab283b173fd2cb57a9e18de8e85ce3af7d3",
+      "sha256": "b1f8e9c59f0be06d4450d364b61f148de29c30c99fd903baac92e0ded2cb3c9c"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/contract.py": {
+      "blob": "037284291f2fe48bb0179da16ff9d96a8ffee908",
+      "sha256": "6dc9c377bf493f2574074caf4dc4eaba50093b8b300ae73f237ce9d242a825ec"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/legacy_selection.py": {
+      "blob": "9727a6f3bfcf8c2034e6fd49ef7969f3101821c8",
+      "sha256": "3bca49d3094c85970a6dd0ae828b78fd8acb74eb1b29b96502ace008d611c3f4"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/profiles.py": {
+      "blob": "9f1959c692f82e988f71c64a9ad9e73957b5ebdd",
+      "sha256": "a728d0b1a49f771328ea49916ce8714ac7d14386e54d8c8d63f75723055742f0"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/read_evidence.py": {
+      "blob": "4394b1c7ff6ec0ad7b0849ad0df230fb9ab189e4",
+      "sha256": "c96d8bdb916c8e29eaba3f786e2bb7137492534c082fff5d550e767ad60c06d4"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/read_migration_evidence.py": {
+      "blob": "4ac8dfcc994b703e56ef110db952c9fb307a47dc",
+      "sha256": "ed34ef382aa1e073d7e6900e6ac3ea31edfff06d6c7019925517012f0e9aa84a"
+    },
+    "vate/reference/post-admission-revocation-sample/sample/status_migration.py": {
+      "blob": "10e9801ecc8f4c6d97668265ebac03ffbece91af",
+      "sha256": "fc4b564ab95f0e57f2a90b7f059f42f64cccf49d02f5bb4d9bd97a2a41cb8f15"
+    },
+    "vate/reference/runtime-key-recovery/check_recovery_vectors.py": {
+      "blob": "ef145cc1e0aa851df58c970073fedbeaa3015bd1",
+      "sha256": "e444894b564a788e7fc4d99558cdeece66176435f169237b8dbb97c497a4e630"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/input.json": {
+      "blob": "54855dcd6d18039307f8e828a75e7a3b297b287a",
+      "sha256": "308446d759209f2336350cfe3fc289e047d66e15233f8ab717f623ec31ac9ea2"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/lookups/different.jwk.json": {
+      "blob": "1a019ed9b482acef4d6013b258c76e18de613864",
+      "sha256": "481898e2658b02f0f5b7b82f60961c49ccfff73acb9fc513e954999ca8e5a292"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/lookups/encryption.jwk.json": {
+      "blob": "4d3f8456f96256a58fb1ab870c3dd74bdc1f75c8",
+      "sha256": "f8a24956539b4a197af22e5b1a8520952e2c66615559e5d6b07f55e38bb7f010"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/lookups/runtime.spki.pem": {
+      "blob": "a6ca51da16619a90d3724cc6017a55431219d47b",
+      "sha256": "842ad6d8b8eb2d47bc38fe6ca792d9ab39145b40f8f61652f8a83d9503c3dd31"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/lookups/same.jwk.json": {
+      "blob": "cb678601c841525dcfee1bdc0f779a126aa910c6",
+      "sha256": "06cf6c17e5a118e3a91b564dead409e6c651406316442bcf76c1427cc7056bd3"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/lookups/thumbprint.json": {
+      "blob": "e713fef44e637058e9fc7b29888775a9378fc016",
+      "sha256": "f92e0df327c3fc4963cb475ceeafee10cc4e38c9d73862596b78bc3f6000bd99"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/originals/status-3.jws": {
+      "blob": "26704eebd4cb98ce2901206f270ba4e1ec29ff65",
+      "sha256": "5f236107cd5e4e47091be5904d10d94f8ed775acb15956bdac32caf10a7d4c41"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/originals/status-5.jws": {
+      "blob": "d9010ac05e97464964b7d1f215b9d66b564eae7e",
+      "sha256": "dcb7ac0787fdda3cd519eb68b1992b13ea0aec07d2227a35a71adf199f04b678"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/originals/status-8.jws": {
+      "blob": "0f9c48e1cec5f7c93c77a505aa7c0669d21317ad",
+      "sha256": "4d76248a4bd0f5f5838835809b41b0d87aae6154b134d5390c076244b9f66b18"
+    },
+    "vate/reference/runtime-key-recovery/fixtures/status-replay/receiver/selection.json": {
+      "blob": "45133defe91e796010092e25f04211356f53ffc4",
+      "sha256": "8519115ae5f91d96393880528cf05f925dc8649021da850ec71315dca4471f28"
+    },
+    "vate/reference/runtime-key-recovery/predecessor.py": {
+      "blob": "5813c66c9932787a82c8da489a4b6befa27a85df",
+      "sha256": "50000a5aac0048d90f3219ed733553dbca85ff88b1955378f3c2455b8e0af664"
+    },
+    "vate/reference/runtime-key-recovery/read_status_sequence.py": {
+      "blob": "6908ac2e4dd82408a1db841cc00f08a7882b2dfa",
+      "sha256": "b56c196d5c1bbed6ab767a3a27b82cff0284de1ec4952809617c026fa85df52a"
+    },
+    "vate/reference/runtime-key-recovery/recovery.py": {
+      "blob": "d49ca2bfe9c3be52e49b363a26fde156ac915bc3",
+      "sha256": "b49aa13f3129bc1a3258aa47d7bd07ec560f5c3cbde29a7f7e7fa291918c8b15"
+    },
+    "vate/reference/runtime-key-recovery/replay_common.mjs": {
+      "blob": "b3d48f1fa7809c83fdea2eb8328e103334e42980",
+      "sha256": "6e179bacccd4cd23d95fc86cdeb324198e0f475ee0767e3dc5db7469849fb5f3"
+    },
+    "vate/reference/runtime-key-recovery/replay_es256.mjs": {
+      "blob": "350b18816f0bbddb135438e12a88b5b1679aa32f",
+      "sha256": "cea42764180bce5516e9f0a83c5303c819313a4af6873c4ed52675e4e8e96b46"
+    },
+    "vate/reference/runtime-key-recovery/revocation_sample.py": {
+      "blob": "a573525ca253372da5a4d055ad0622d589a26de9",
+      "sha256": "708af3f60d16ea371e0f0da1a89f96b38add7af3e5f9e36421738beb715abd06"
+    }
+  },
+  "sources": {
+    "ro": {
+      "head": "6271cbc93fcc2f639f0e6d9b53e55ea6804b4ba1",
+      "repo": "pipavlo82/receiptos-verify",
+      "tree": "23ea55bfe3167042b6e008fd5bb7f20fb5fc49c4"
+    },
+    "val": {
+      "head": "cee4706ee8c09b180f0d479a953ffb9f81248166",
+      "repo": "altrudev/revocation-evidence",
+      "tree": "d9c6b49d2e97d3e664e7cadaa7e631bcf0517f14"
+    },
+    "vate": {
+      "head": "0e40d3e7dcfe21c39d0cdc5c6a05701617c23df9",
+      "repo": "Poke-nushi/Verifiable-Agent-Trust-Envelope",
+      "tree": "45a664a8d19064b1368ea215cedc880fef2f3d80"
+    }
+  }
+}
