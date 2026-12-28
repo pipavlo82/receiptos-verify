@@ -11,6 +11,7 @@ import { evaluateSemanticAbi, descriptor as semanticAbi } from '../adapters/sema
 import { evaluateTrustless, descriptor as trustless } from '../adapters/trustless.mjs';
 import { evaluateInterpollV2, actionMaterial, commitActionTrace, descriptor as interpoll } from '../adapters/interpoll-v2.mjs';
 import { evaluatePrfV2, descriptor as prf } from '../adapters/prf-v2.mjs';
+import { evaluateTsei, tseiExplanation, descriptor as tsei, TSEI_PROFILE } from '../adapters/tsei.mjs';
 import { evaluateContinuity } from '../adapters/chronicle.mjs';
 
 export const PROFILE_V2 = 'receiptos.verify.generic.v2';
@@ -76,7 +77,7 @@ function nativeBinding(request,bundle,inspected,native) {
 
 export async function verifyV2(requestInput,bundleInput) {
   const layers=Object.fromEntries(LAYERS_V2.map(name=>[name,result('NOT_RUN')]));
-  let request,bundle,admitted=false,supported=false;
+  let request,bundle,admitted=false,supported=false,tseiRequired=false;
   try {
     request=typeof requestInput==='string'||Buffer.isBuffer(requestInput)?parseStrict(requestInput):requestInput;
     bundle=typeof bundleInput==='string'||Buffer.isBuffer(bundleInput)?parseStrict(bundleInput):bundleInput;
@@ -86,7 +87,9 @@ export async function verifyV2(requestInput,bundleInput) {
     const inspected=inspectEvidenceV2(bundle);
     layers.INTEGRITY=await verifyIntegrity(bundle.payload.crystal);
     layers.AUTHENTICITY=verifyAuthenticityV2(request,bundle);
-    supported=request.verification_profile===PROFILE_V2 && bundle.statement.verification_profile===PROFILE_V2
+    tseiRequired=request.verification_profile===TSEI_PROFILE;
+    const profileMatches=request.verification_profile===bundle.statement.verification_profile;
+    supported=profileMatches && (request.verification_profile===PROFILE_V2 || (tseiRequired && request.adapter==='rvr'))
       && Object.hasOwn(adapters,request.adapter) && (!request.semantic_profile || request.semantic_profile===semanticAbi.profileId);
     const native=await executeAdapter(request,bundle,inspected);
     layers.RECOMPUTATION=native;
@@ -103,6 +106,8 @@ export async function verifyV2(requestInput,bundleInput) {
     layers.EVIDENCE_SUFFICIENCY=evaluateEvidenceV2(inspected,request,native,binding);
     if ((native.semanticOutcome==='REFUTED'&&bundle.statement.asserted_result==='PASS') || (native.semanticOutcome==='VERIFIED'&&bundle.statement.asserted_result==='FAIL')) {
       layers.DOMAIN_ADAPTERS=result('CONTRADICTED',['ASSERTED_NATIVE_RESULT_CONTRADICTION']);
+    } else if (tseiRequired && profileMatches && request.adapter==='rvr') {
+      layers.DOMAIN_ADAPTERS=await evaluateTsei(request,bundle,inspected,native);
     } else layers.DOMAIN_ADAPTERS=request.adapter==='interpoll'?result(native.adapterProjection,native.reasonCodes,native.nativeResult,{limitations:native.limitations}):result('NOT_REQUESTED');
     if (request.requested_guarantees.length) {
       if (!equal(request.requested_guarantees,[{id:'native-result-and-dependencies-preserved'}])) layers.GUARANTEE_PRESERVATION=result('UNVERIFIABLE',['GUARANTEE_UNSUPPORTED']);
@@ -113,15 +118,19 @@ export async function verifyV2(requestInput,bundleInput) {
       }
     } else layers.GUARANTEE_PRESERVATION=result('NOT_REQUESTED');
     layers.CONTINUITY=request.continuity_request?evaluateContinuity(bundle.payload.continuity,request.continuity_request):result('NOT_REQUESTED');
-    layers.PROVENANCE=result('RECORDED',[],{sources:'provenance/sources.json',adapters:[crystal,adapters[request.adapter]??null,semanticAbi,...(request.requested_guarantees.length?[prf]:[])],
+    layers.PROVENANCE=result('RECORDED',[],{sources:'provenance/sources.json',adapters:[crystal,adapters[request.adapter]??null,semanticAbi,...(request.requested_guarantees.length?[prf]:[]),...(tseiRequired?[tsei]:[])],
       boundary:'Pinned public computations and product relations; supplied execution observations do not establish external execution provenance.'});
   } catch (error) {layers.INPUT=result('REJECTED_MALFORMED',[error.code??'SCHEMA_MISMATCH'],{message:error.message});}
-  const required=admitted?[...new Set([...REQUIRED_V2,...request.policy.required_layers,...(request.requested_guarantees.length?['GUARANTEE_PRESERVATION']:[]),...(request.continuity_request?['CONTINUITY']:[]),...(request.adapter==='interpoll'?['DOMAIN_ADAPTERS']:[])])]:[...REQUIRED_V2];
+  const required=admitted?[...new Set([...REQUIRED_V2,...request.policy.required_layers,...(request.requested_guarantees.length?['GUARANTEE_PRESERVATION']:[]),...(request.continuity_request?['CONTINUITY']:[]),...(request.adapter==='interpoll'||tseiRequired?['DOMAIN_ADAPTERS']:[])])]:[...REQUIRED_V2];
   const overall=projectV2(layers,required,supported);
   layers.PRODUCT_PROJECTION=overall;
-  const explanation=layers.SUBJECT_BINDING.status==='CONTRADICTED'
+  const defaultExplanation=layers.SUBJECT_BINDING.status==='CONTRADICTED'
     ?(layers.AUTHENTICITY.status==='VERIFIED'?'Authenticated':'Supplied')+' evidence for the covered subject does not establish the caller-selected subject, artifact or version. '+overall.reasonCodes.join(', ')
     :`${overall.status}: supplied evidence is evaluated only for the caller-selected claim surface. ${overall.reasonCodes.join(', ')}`;
+  const domain=layers.DOMAIN_ADAPTERS;
+  const explanation=domain.provenance?.profileId===TSEI_PROFILE && (overall.status==='VERIFIED' || domain.status==='VIOLATED')
+    ?tseiExplanation(domain)+(layers.GUARANTEE_PRESERVATION.status==='PRESERVED'?' PRF confirmed the source settlement.':'')
+    :defaultExplanation;
   layers.EXPLAINABLE_REPORT=result('GENERATED',overall.reasonCodes,{explanation});
   return {schema:'receiptos.verify.report.v2',projection_version:'receiptos.verify.projection.v2',overall:overall.status,reason_codes:overall.reasonCodes,explanation,required_layers:required,layers,
     boundaries:['Integrity is not authenticity.','Signature is not semantic correctness or accepted authority.','Replay preserves negative outcomes.','Supplied observations are not external execution provenance.','Exact compatibility is not general scope entailment.']};

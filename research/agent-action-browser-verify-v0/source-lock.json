@@ -314,8 +314,8 @@
     },
     {
       "path": "tests/source-inventory.test.mjs",
-      "bytes": 14405,
-      "sha256": "4685ff7536a0395ca7f4fea5711bcf9a38008b14d9e6b096f6d41ddd1e6e6721"
+      "bytes": 14897,
+      "sha256": "0f026b21bc0e545e802b7b95f33f299547d5814fcdf473cb7213818767a89eaa"
     },
     {
       "path": "tools/browser-test.mjs",
@@ -349,8 +349,8 @@
     },
     {
       "path": "tools/check-preservation.py",
-      "bytes": 6099,
-      "sha256": "b90354c0b36335b5e4d6fb152dd49c3726fa7412da09673fb393acacda99acce"
+      "bytes": 7989,
+      "sha256": "f6f757bd946fac8aa584333f3339eb111bdb246b72223742340b7187bdb3d6ac"
     },
     {
       "path": "tools/check-research.py",

@@ -25,10 +25,11 @@ test.before(async () => {
 });
 test.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
 
-test('v0.2 UI API advertises all 68 unique controls without deleting original vectors', async () => {
+test('v0.2 UI API advertises all 68 original controls and three separate TSEI controls', async () => {
   const response = await fetch(base + '/api/vectors'); assert.equal(response.status, 200);
   const index = await response.json(), ids = index.vectors.map(value => value.id);
-  assert.equal(ids.length, 68); assert.equal(new Set(ids).size, 68);
+  assert.equal(ids.length, 71); assert.equal(index.count, ids.length); assert.equal(new Set(ids).size, 71);
+  assert.deepEqual(ids.filter(id => /^T/.test(id)), ['T01', 'T02', 'T03']);
   assert.equal(ids.filter(id => /^V\d{2}$/.test(id)).length, 30);
   assert.equal(ids.filter(id => /^G\d{2}$/.test(id)).length, 30);
   assert.equal(ids.filter(id => /^I\d{2}$/.test(id)).length, 8);
@@ -39,7 +40,7 @@ test('v0.2 UI API accepts only exact G/I vector paths', async () => {
     const response = await fetch(base + '/api/vectors/' + id); assert.equal(response.status, 200);
     assert.equal((await response.json()).id, id);
   }
-  for (const path of ['/api/vectors/g10', '/api/vectors/G1', '/api/vectors/G010', '/api/vectors/I09', '/api/vectors/G10.json', '/api/vectors/G10/extra', '/api/vectors/G10?path=package.json', '/api/vectors/%2e%2e/package.json']) {
+  for (const path of ['/api/vectors/T00', '/api/vectors/T04', '/api/vectors/T01.json', '/api/vectors/t01', '/api/vectors/g10', '/api/vectors/G1', '/api/vectors/G010', '/api/vectors/I09', '/api/vectors/G10.json', '/api/vectors/G10/extra', '/api/vectors/G10?path=package.json', '/api/vectors/%2e%2e/package.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
 });
@@ -207,4 +208,22 @@ for (const kind of ['request', 'bundle']) test(`v0.2 actual UI uploads ${kind} J
   assert.equal(h.elements[kind].value, raw);
   assert.doesNotMatch(h.elements.verdict.className, /\bgood\b/);
   await h.elements.verify.click(); assert.equal(h.posts[0][kind], raw);
+});
+
+test('each signed TSEI control reaches the same verify API as the original examples', async () => {
+  for (const id of ['T01', 'T02', 'T03']) {
+    const response = await fetch(base + '/api/vectors/' + id);
+    assert.equal(response.status, 200);
+    const { request, bundle } = await response.json();
+    const replay = await fetch(base + '/api/verify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ request: JSON.stringify(request), bundle: JSON.stringify(bundle) }),
+    });
+    assert.equal(replay.status, 200);
+    const report = await replay.json();
+    assert.equal(validateV2Schema('report', report), true);
+    assert.equal(report.overall, id === 'T01' ? 'VERIFIED' : 'CONTRADICTED');
+    assert.equal(report.layers.DOMAIN_ADAPTERS.status, id === 'T01' ? 'PRESERVED' : 'VIOLATED');
+    assert.equal(report.layers.GUARANTEE_PRESERVATION.status, 'PRESERVED');
+  }
 });

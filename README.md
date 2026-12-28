@@ -1,5 +1,7 @@
 # ReceiptOS Verify
 
+[Compare a JSON export with its source using TSEI](docs/tsei.md). T01, T02 and T03 combine Crystal, RVR, Semantic ABI, PRF and transformation stability in one signed example each. The CLI and website run the same verification profile.
+
 A local verification product that answers **what supplied evidence is allowed to establish for a caller-selected claim**. It preserves native adapter results and adds a separate, versioned product projection.
 
 **The public experimental prerelease is [v0.2.0](https://github.com/pipavlo82/receiptos-verify/releases/tag/v0.2.0)**, tagged at `396143120f787d2f5534e92c0cf896c029a05775`. The [release CI run](https://github.com/pipavlo82/receiptos-verify/actions/runs/38186938612) exercised the audited candidate. Its Git tree matches the tagged tree, `4cbfcdcf323e18978268cab4c6870ae693a281b9`. The private npm package uses the development version `0.2.0-dev.0`. Subsequent changes on `main` have their own commit identities.

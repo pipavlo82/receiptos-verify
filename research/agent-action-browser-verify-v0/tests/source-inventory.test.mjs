@@ -196,24 +196,28 @@ baseline['reports/frozen.json']=hashlib.sha256(original).hexdigest()
 counts={}
 assert m.verify_history(scratch,baseline,counts)==[]
 assert counts['historical_files_unchanged']==1
-# Exercise the actual merged bytes, each archived original, and both directions of drift.
+# Check all pre-TSEI snapshots, both previously reviewed intermediate files,
+# each original baseline and the exact current product bytes independently.
 assert set(m.REVIEWED_PRODUCT)=={'README.md','src/adapters/native/process.mjs'}
-for path,(snapshot,replacement) in m.REVIEWED_PRODUCT.items():
- original_file=host/snapshot
- current_file=scratch/path
- archived_file=scratch/snapshot
- current_file.parent.mkdir(parents=True,exist_ok=True)
- archived_file.parent.mkdir(parents=True,exist_ok=True)
- current_file.write_bytes((host/path).read_bytes())
- archived_file.write_bytes(original_file.read_bytes())
- baseline[path]=m.digest(original_file)
+assert set(m.TSEI_REVISIONS)=={'README.md','THIRD_PARTY_NOTICES.md','src/adapters/native/pins.mjs','src/adapters/native/process.mjs','src/core/verify-v2.mjs','src/server.mjs','tests/ui-v2.test.mjs','web/app.mjs'}
+assert set(m.REVIEWED_PRODUCT).issubset(m.TSEI_REVISIONS)
+for path,(before,current) in m.TSEI_REVISIONS.items():
+ assert before=='provenance/pre-tsei/'+path+'.txt'
+ assert m.digest(host/path)==current
+ original_path=m.REVIEWED_PRODUCT[path][0] if path in m.REVIEWED_PRODUCT else before
+ for name in {before,original_path,path}:
+  p=scratch/name; p.parent.mkdir(parents=True,exist_ok=True)
+  p.write_bytes((host/name).read_bytes())
+ baseline[path]=m.digest(host/original_path)
  assert m.verify_history(scratch,baseline)==[]
- current_file.write_bytes(original_file.read_bytes())
- assert m.verify_history(scratch,baseline)==['PRODUCT_REVISION_CHANGED:'+path]
- current_file.write_bytes((host/path).read_bytes())
- archived_file.write_bytes(current_file.read_bytes())
- assert m.verify_history(scratch,baseline)==['PRODUCT_ORIGINAL_CHANGED:'+path]
- archived_file.write_bytes(original_file.read_bytes())
+ for name,reason in [(path,'TSEI_REVISION_CHANGED'),(before,'PRODUCT_REVISION_CHANGED' if path in m.REVIEWED_PRODUCT else 'TSEI_BASELINE_CHANGED')]:
+  p=scratch/name; saved=p.read_bytes(); p.write_bytes(saved+b'\\n')
+  assert m.verify_history(scratch,baseline)==[reason+':'+path]
+  p.write_bytes(saved)
+ if original_path!=before:
+  p=scratch/original_path; saved=p.read_bytes(); p.write_bytes((host/path).read_bytes())
+  assert m.verify_history(scratch,baseline)==['PRODUCT_ORIGINAL_CHANGED:'+path]
+  p.write_bytes(saved)
 assert m.verify_history(scratch,baseline)==[]
 report.write_bytes(b'changed historical report\\n')
 assert m.verify_history(scratch,baseline,counts)==['HISTORICAL_FILE_CHANGED:reports/frozen.json']

@@ -10,6 +10,7 @@ const root = new URL('../../../', import.meta.url);
 const bunDirectory = join(homedir(), '.bun', 'bin');
 const limit = 4 * 1024 * 1024;
 const pins = {
+  tsei: '45b46bf7df3a60b32583291f577a36bf19d22f00',
   crystal: '45b46bf7df3a60b32583291f577a36bf19d22f00',
   rvr: '9dd36e882dd372f264b77b179130948aa5adcbde',
   qev: '5de55f007ab5ce4cf5acb7fe79d7f755ff0fee05',
@@ -18,18 +19,19 @@ const pins = {
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 export async function runNative(name, input) {
-  const executable = name === 'crystal'
+  const useBun = name === 'crystal' || name === 'tsei';
+  const executable = useBun
     ? (process.platform === 'win32' ? join(bunDirectory, 'bun.exe') : 'bun') : 'python';
-  const scripts = { crystal: './crystal-bridge.ts', rvr: './rvr-bridge.py', qev: './qev-bridge.py', qev_moth: './qev-moth-bridge.py' };
+  const scripts = { tsei: './tsei-bridge.ts', crystal: './crystal-bridge.ts', rvr: './rvr-bridge.py', qev: './qev-bridge.py', qev_moth: './qev-moth-bridge.py' };
   const script = fileURLToPath(new URL(scripts[name] ?? './rvr-bridge.py', import.meta.url));
-  const argv = name === 'crystal' ? [script] : ['-I', '-B', '-X', 'utf8', script];
+  const argv = useBun ? [script] : ['-I', '-B', '-X', 'utf8', script];
   let payload;
   const temporary = fileURLToPath(new URL('work/native-temp/', root));
   try {
     if (!(name in pins)) throw new Error('Unknown fixed native adapter');
     payload = Buffer.from(JSON.stringify(input), 'utf8');
     if (payload.length > limit) throw new Error('Native input exceeds 4 MiB');
-    const manifests = { qev: 'provenance/qev-sources.json', qev_moth: 'provenance/qev-moth-sources.json' };
+    const manifests = { tsei: 'provenance/tsei-sources.json', qev: 'provenance/qev-sources.json', qev_moth: 'provenance/qev-moth-sources.json' };
     const source = JSON.parse(await readFile(new URL(manifests[name] ?? 'provenance/native-sources.json', root), 'utf8'))
       .sources.find((item) => item.adapter === name);
     validateSourceManifest(name, source);
