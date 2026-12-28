@@ -254,6 +254,46 @@
       "sha256": "6aa2e0af5f8eec437b88eb3ff3cae6146f6020143542897075b8a29581530370"
     },
     {
+      "path": "provenance/pre-tsei/README.md.txt",
+      "bytes": 7946,
+      "sha256": "6199a9b93548bf53a7386c30bc4202ae4a73b179de0b7777f8dd34b8de3b4305"
+    },
+    {
+      "path": "provenance/pre-tsei/THIRD_PARTY_NOTICES.md.txt",
+      "bytes": 4465,
+      "sha256": "e2f156d94d0af4bc6e94d298680b207243acb2d2e44d7d7809b45227f85dca06"
+    },
+    {
+      "path": "provenance/pre-tsei/src/adapters/native/pins.mjs.txt",
+      "bytes": 25008,
+      "sha256": "1e2ff73957d56b93e9e6e5bc538ddb917e8eddb7a1ec420e77fc1954649f75ad"
+    },
+    {
+      "path": "provenance/pre-tsei/src/adapters/native/process.mjs.txt",
+      "bytes": 4487,
+      "sha256": "9d1820a087478b9c83c2dbdad8f4e37ad6fbf7930b1501be580054d8ce82022d"
+    },
+    {
+      "path": "provenance/pre-tsei/src/core/verify-v2.mjs.txt",
+      "bytes": 12351,
+      "sha256": "1c3b876fe7309b16075bd07f61cfdaf0437cf3e06ea6b28f3c369325cc8c5a3c"
+    },
+    {
+      "path": "provenance/pre-tsei/src/server.mjs.txt",
+      "bytes": 3353,
+      "sha256": "1fc56eaec12555310da8ddaff5091df64daa333b6e97a74857cd9c09a1fed89a"
+    },
+    {
+      "path": "provenance/pre-tsei/tests/ui-v2.test.mjs.txt",
+      "bytes": 12514,
+      "sha256": "d400599d194f73291ef609e6bfb28a78ab9aac85aa33bd95e7efaca1ad6e9644"
+    },
+    {
+      "path": "provenance/pre-tsei/web/app.mjs.txt",
+      "bytes": 4415,
+      "sha256": "d6dd38d265ced0f4d34add9a0db8a54ede4603a05c129d9a7eb6546855a5d5a2"
+    },
+    {
       "path": "provenance/product-gate-baseline/README.md.txt",
       "bytes": 7282,
       "sha256": "07464ca1909083315fecb6eecebd712b20e5151fc814f16d9233764ed60ce04b"
@@ -376,7 +416,7 @@
     {
       "path": "research/agent-action-browser-verify-v0/SHA256SUMS",
       "bytes": 7640,
-      "sha256": "8e088eee2d3e20440ab9354a90561279efda9ae5a3fdbf094614b4439a7d91a9"
+      "sha256": "c9068b6b69f54eedc4ee6c71a83cf1c05211485530bddf7ba5679af1742f94ee"
     },
     {
       "path": "research/agent-action-browser-verify-v0/browser/app.mjs",
@@ -621,7 +661,7 @@
     {
       "path": "research/agent-action-browser-verify-v0/source-lock.json",
       "bytes": 13065,
-      "sha256": "f4ab672119feea85ba67bee7f4ac62bdd0c472276a270acb59b0d805c0c3208f"
+      "sha256": "e3e8148f69ee45192d6a7529da8a110f1c3f2cd894eb094de96f0cc9b07ecdb9"
     },
     {
       "path": "research/agent-action-browser-verify-v0/source-pins.json",
@@ -640,8 +680,8 @@
     },
     {
       "path": "research/agent-action-browser-verify-v0/tests/source-inventory.test.mjs",
-      "bytes": 14405,
-      "sha256": "4685ff7536a0395ca7f4fea5711bcf9a38008b14d9e6b096f6d41ddd1e6e6721"
+      "bytes": 14897,
+      "sha256": "0f026b21bc0e545e802b7b95f33f299547d5814fcdf473cb7213818767a89eaa"
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/browser-test.mjs",
@@ -675,8 +715,8 @@
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/check-preservation.py",
-      "bytes": 6099,
-      "sha256": "b90354c0b36335b5e4d6fb152dd49c3726fa7412da09673fb393acacda99acce"
+      "bytes": 7989,
+      "sha256": "f6f757bd946fac8aa584333f3339eb111bdb246b72223742340b7187bdb3d6ac"
     },
     {
       "path": "research/agent-action-browser-verify-v0/tools/check-research.py",
