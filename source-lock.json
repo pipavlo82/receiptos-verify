@@ -60,8 +60,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7946,
-      "sha256": "6199a9b93548bf53a7386c30bc4202ae4a73b179de0b7777f8dd34b8de3b4305"
+      "bytes": 8182,
+      "sha256": "bb4ba2a6dd5172529fc34dab116616e8ecc833fc41fdab739b9fee2f8b792c03"
     },
     {
       "path": "RELEASE_AUDIT_v0.1.md",
@@ -75,8 +75,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 4465,
-      "sha256": "e2f156d94d0af4bc6e94d298680b207243acb2d2e44d7d7809b45227f85dca06"
+      "bytes": 4893,
+      "sha256": "b0400f78588e8021d4b962e13a849c21d1174d59b36482bad7250a86370c8435"
     },
     {
       "path": "V0_2_REVIEW_REPORT.md",
@@ -169,6 +169,11 @@
       "sha256": "477966a4e98e8ad01b2f973fcb4b9f8a21707c8da4e4621f12b6d74602da48b6"
     },
     {
+      "path": "docs/tsei.md",
+      "bytes": 6530,
+      "sha256": "9cae3d64d9f4fbf62287eece59a739d75eacdecc6fee16574952b985775223e0"
+    },
+    {
       "path": "docs/v0.2-architecture.md",
       "bytes": 4174,
       "sha256": "7e4ab1d8571136659a519f1868e9156a9de47da1b77661f4c19672636cc92792"
@@ -177,6 +182,26 @@
       "path": "docs/v0.2-vector-mutation-witnesses.md",
       "bytes": 43462,
       "sha256": "27b38aaa39ff19351392ade77254c42d4df4b60dbbc3eeb885eb56e3217b7033"
+    },
+    {
+      "path": "examples/tsei/T01.json",
+      "bytes": 31892,
+      "sha256": "3c77137182ae844645bd74cc7101a268d1c32b80993c532f37736456840b2702"
+    },
+    {
+      "path": "examples/tsei/T02.json",
+      "bytes": 31893,
+      "sha256": "a50386d380f6e0b1cfc7388fc1f2dc01f18c02692226f596c17f33ad6998e505"
+    },
+    {
+      "path": "examples/tsei/T03.json",
+      "bytes": 31891,
+      "sha256": "330ef3d6e7c50f669012a67f0e9baacda26935b687ea2ea0e9dd697f94f7cf95"
+    },
+    {
+      "path": "examples/tsei/index.json",
+      "bytes": 274,
+      "sha256": "29adc54295787f1a3b2bec482bcdf180a4f7dfc192d7d84f33990bbc77d5c2fd"
     },
     {
       "path": "mutations/catalog-v2.mjs",
@@ -267,6 +292,11 @@
       "path": "provenance/sources.json",
       "bytes": 495200,
       "sha256": "820bb367cce5679451ab0e77c81de735109e3f1fede849a10bcbc2721a347fd5"
+    },
+    {
+      "path": "provenance/tsei-sources.json",
+      "bytes": 3066,
+      "sha256": "9740c87730c71cdeba7cefcda0672f809d0af816f6d6ddc5abeaee8ff9b5c492"
     },
     {
       "path": "provenance/upstream-state.json",
@@ -770,13 +800,13 @@
     },
     {
       "path": "src/adapters/native/pins.mjs",
-      "bytes": 25008,
-      "sha256": "1e2ff73957d56b93e9e6e5bc538ddb917e8eddb7a1ec420e77fc1954649f75ad"
+      "bytes": 26846,
+      "sha256": "1fbc52012e740f36142852337b4a8f32db9e58c02adc3143fc8951ca2efe0e4b"
     },
     {
       "path": "src/adapters/native/process.mjs",
-      "bytes": 4487,
-      "sha256": "9d1820a087478b9c83c2dbdad8f4e37ad6fbf7930b1501be580054d8ce82022d"
+      "bytes": 4635,
+      "sha256": "47eee737c4f521564d4bce9f8e01995a923e4b2a1e4266e374e98163971dc784"
     },
     {
       "path": "src/adapters/native/qev-bridge.py",
@@ -802,6 +832,11 @@
       "path": "src/adapters/native/trustless-bridge.py",
       "bytes": 4926,
       "sha256": "e5e9ae16264dcd5aa8a20f40ea6960ecef338e3e055d7c8033020cdbc003e474"
+    },
+    {
+      "path": "src/adapters/native/tsei-bridge.ts",
+      "bytes": 2493,
+      "sha256": "07b1e4467a1bb55d26689acb8986dcab5d46697c2c3bac3a71b637f02a6426cc"
     },
     {
       "path": "src/adapters/native/vendor-qev-moth.py",
@@ -869,6 +904,11 @@
       "sha256": "b3b166395cfaa136369fa491a98c8840cf0f3c8e6f6426ac977b54657188dc74"
     },
     {
+      "path": "src/adapters/tsei.mjs",
+      "bytes": 7599,
+      "sha256": "e8422a3486ba279de156c52d368c84fa5c2b39cbda739f71aa2414f5926bc527"
+    },
+    {
       "path": "src/analytics/cost.mjs",
       "bytes": 1085,
       "sha256": "4c1dfb4b6815c7d71ba70726ad806c9ea31068cc20609fd4ff09d11529f04d96"
@@ -877,6 +917,11 @@
       "path": "src/cli.mjs",
       "bytes": 2343,
       "sha256": "998a13d938778a7739019bdecb3c1748762158bb827203382815f7212a1b3891"
+    },
+    {
+      "path": "src/controls.mjs",
+      "bytes": 809,
+      "sha256": "4b94b42a96fb00578dff20dd440cee23b1fc0a915e155de9689fb3e5549f37d7"
     },
     {
       "path": "src/core/admission-v2.mjs",
@@ -950,8 +995,8 @@
     },
     {
       "path": "src/core/verify-v2.mjs",
-      "bytes": 12351,
-      "sha256": "1c3b876fe7309b16075bd07f61cfdaf0437cf3e06ea6b28f3c369325cc8c5a3c"
+      "bytes": 13165,
+      "sha256": "f40f8d71943ded2a092b5f4ccc06f264ec6cf2ce6e1ab4e79f7571296c253185"
     },
     {
       "path": "src/core/verify.mjs",
@@ -970,8 +1015,8 @@
     },
     {
       "path": "src/server.mjs",
-      "bytes": 3353,
-      "sha256": "1fc56eaec12555310da8ddaff5091df64daa333b6e97a74857cd9c09a1fed89a"
+      "bytes": 2963,
+      "sha256": "ad2853815070cc6b8ca17677433d241673c4dff73c3b7e21eefd2ca564151aa2"
     },
     {
       "path": "tests/adapter-context-release.test.mjs",
@@ -1174,14 +1219,24 @@
       "sha256": "afcb579957fdafef729c18a2541d9bcc8019906a0f22af2a0faa93cf0f48bf4e"
     },
     {
+      "path": "tests/tsei-boundary.test.mjs",
+      "bytes": 5601,
+      "sha256": "a3c05b07d220442f6f8b616ce44f3c117113b842cdcad84e5f090c199919391a"
+    },
+    {
+      "path": "tests/tsei.test.mjs",
+      "bytes": 3906,
+      "sha256": "23ff1d297b969beadd6548a8144d1732e2346654dde5025b526fd32eab4d221d"
+    },
+    {
       "path": "tests/ui-contract.test.mjs",
       "bytes": 12183,
       "sha256": "ad769e10e094673e55bcbdf5c7a22f2c059f906df528b062ac60db5fa5936551"
     },
     {
       "path": "tests/ui-v2.test.mjs",
-      "bytes": 12514,
-      "sha256": "d400599d194f73291ef609e6bfb28a78ab9aac85aa33bd95e7efaca1ad6e9644"
+      "bytes": 13647,
+      "sha256": "a89df5d6ef2caa5c6e81d091f26fce8f6db41227643e0e1cef4acc6dbf3219bc"
     },
     {
       "path": "tools/build-schemas.mjs",
@@ -1292,6 +1347,11 @@
       "path": "tools/run-vectors.mjs",
       "bytes": 1209,
       "sha256": "6c6a50d216c1187c4b7d1d0a39d5ffe7b803646ab91dde8cc3b36a0cf1342ef4"
+    },
+    {
+      "path": "tools/tsei-example.mjs",
+      "bytes": 5420,
+      "sha256": "0fc463b1e2304451f8d6c0bf9170b6dd0b0674d8908ec76ae81e00c19cfd37b1"
     },
     {
       "path": "tools/verify-vector-v2.mjs",
@@ -2159,9 +2219,34 @@
       "sha256": "04b71bce59b731f4834099e53c7360998dc4e56ee1e3a5144f8c17ca10e6125e"
     },
     {
+      "path": "vendor/tsei/LICENSE",
+      "bytes": 10377,
+      "sha256": "fa7fe2e14249d2da31c0d2a0bbefc17a1994a93b42ae652a3dab450b6f1c0251"
+    },
+    {
+      "path": "vendor/tsei/src/receiptos/challenge/canonical-identity-json.ts",
+      "bytes": 4112,
+      "sha256": "6f141a1814949392b7d253ae392ddb4dca11cd2866bfbcd02619ee821698b6eb"
+    },
+    {
+      "path": "vendor/tsei/src/receiptos/challenge/transformation-stability-coverage-normalizer-authority.ts",
+      "bytes": 5766,
+      "sha256": "3271829c394e88ed4169aba5054c0fdd533dab8ab136f9ec79853d3bf1c582cd"
+    },
+    {
+      "path": "vendor/tsei/src/receiptos/challenge/transformation-stability-coverage.ts",
+      "bytes": 29348,
+      "sha256": "8f518979d503157545d6319cb9be9caff59f975ebbae760af477b13d8b69c757"
+    },
+    {
+      "path": "vendor/tsei/src/receiptos/challenge/transformation-stability.ts",
+      "bytes": 9919,
+      "sha256": "9346436b6413eeb3d96a4d5208d3fb73e3ba532a80028cfd8a0252a6522286ea"
+    },
+    {
       "path": "web/app.mjs",
-      "bytes": 4415,
-      "sha256": "d6dd38d265ced0f4d34add9a0db8a54ede4603a05c129d9a7eb6546855a5d5a2"
+      "bytes": 4507,
+      "sha256": "cbd31c1e2b80c8af36b5430b8024f1852a171517b46ef7b4074f7243c15d0def"
     },
     {
       "path": "web/index.html",

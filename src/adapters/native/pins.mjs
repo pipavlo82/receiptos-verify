@@ -1,5 +1,41 @@
 // Fixed selected inventory independently verified against pinned GitHub trees.
 const pins = {
+  "tsei": {
+    "sourceCommit": "45b46bf7df3a60b32583291f577a36bf19d22f00",
+    "sourceRepository": "https://github.com/pipavlo82/crystal-receipt",
+    "files": {
+      "vendor/tsei/LICENSE": {
+        "sha256": "fa7fe2e14249d2da31c0d2a0bbefc17a1994a93b42ae652a3dab450b6f1c0251",
+        "gitBlobSha1": "9b85a39db99de06afeaf7ccae22a25fb2ac8f19f",
+        "size": 10377,
+        "sourcePath": "LICENSE"
+      },
+      "vendor/tsei/src/receiptos/challenge/canonical-identity-json.ts": {
+        "sha256": "6f141a1814949392b7d253ae392ddb4dca11cd2866bfbcd02619ee821698b6eb",
+        "gitBlobSha1": "f28bc2dab72005c9c03a1fadceca5ff2c1d4c005",
+        "size": 4112,
+        "sourcePath": "src/receiptos/challenge/canonical-identity-json.ts"
+      },
+      "vendor/tsei/src/receiptos/challenge/transformation-stability-coverage-normalizer-authority.ts": {
+        "sha256": "3271829c394e88ed4169aba5054c0fdd533dab8ab136f9ec79853d3bf1c582cd",
+        "gitBlobSha1": "84750abb43c5d0f67ea9e6c06b3fe6d68f460734",
+        "size": 5766,
+        "sourcePath": "src/receiptos/challenge/transformation-stability-coverage-normalizer-authority.ts"
+      },
+      "vendor/tsei/src/receiptos/challenge/transformation-stability-coverage.ts": {
+        "sha256": "8f518979d503157545d6319cb9be9caff59f975ebbae760af477b13d8b69c757",
+        "gitBlobSha1": "83ade20c54a0367f51f629ff7553fdefd28a68e1",
+        "size": 29348,
+        "sourcePath": "src/receiptos/challenge/transformation-stability-coverage.ts"
+      },
+      "vendor/tsei/src/receiptos/challenge/transformation-stability.ts": {
+        "sha256": "9346436b6413eeb3d96a4d5208d3fb73e3ba532a80028cfd8a0252a6522286ea",
+        "gitBlobSha1": "2d25f3c8ff9cd8ddca777421f58fc9436695d86a",
+        "size": 9919,
+        "sourcePath": "src/receiptos/challenge/transformation-stability.ts"
+      }
+    }
+  },
   "crystal": {
     "sourceCommit": "45b46bf7df3a60b32583291f577a36bf19d22f00",
     "sourceRepository": "https://github.com/pipavlo82/crystal-receipt",

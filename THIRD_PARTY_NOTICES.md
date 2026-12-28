@@ -66,3 +66,10 @@ provider/user dataset, credentials or unpublished operational key was imported
 for v0.2. Fresh synthetic fixtures and deliberately public test keys are identified
 as such. The source catalog and full reuse map retain all 43 historical audit
 repository accounts without inventing additional transferred capability.
+
+## TSEI JSON comparison
+
+The fixed TSEI adapter uses four unmodified Crystal Receipt source files from
+[commit 45b46bf7df3a60b32583291f577a36bf19d22f00](https://github.com/pipavlo82/crystal-receipt/tree/45b46bf7df3a60b32583291f577a36bf19d22f00).
+The [inventory](provenance/tsei-sources.json) records each original and vendored
+path, SHA-256, Git blob and byte count. See the [retained Apache-2.0 license](vendor/tsei/LICENSE).
